@@ -1,0 +1,25 @@
+{
+  "S1_center_closer_higher_win": {
+    "result": false,
+    "corr": -0.02129238013478047
+  },
+  "S2_dgreg_front_better": {
+    "result": true,
+    "front_win_rate": 0.6631299734748011,
+    "back_win_rate": 0.503681754859253
+  },
+  "S3_2v2_ad_vs_be_26_25": {
+    "result": true,
+    "matches": 26,
+    "wins_ad": 25
+  },
+  "S4_intra_close_better": {
+    "result": true,
+    "corr": 0.09649151116263431
+  },
+  "S5_4v4_abde_winrate_ge_0_6": {
+    "result": false,
+    "winrate": 0.32941845046410306,
+    "n": 5279
+  }
+}

@@ -1,0 +1,8 @@
+pandas
+numpy
+scipy
+scikit-learn
+lightgbm
+matplotlib
+tqdm
+seaborn==0.13.2
