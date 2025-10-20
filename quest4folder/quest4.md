@@ -248,3 +248,23 @@ python -m src.predict_q6 --train train_battles.json --test test_battles.json --o
 ---
 
 > 이 가이드를 Cursor에 순서대로 붙여 넣으면, 최소한의 베이스라인부터 제출 파일까지 자동 생성하도록 설계되어 있습니다. 필요 시 상위 모델(예: CatBoost)로 교체하거나, 매칭쌍 거리 가중, 각도 정렬 피처를 추가하여 점수를 개선하세요.
+---
+
+최종 답안
+1) 1v1 최강자: dgreg
+근거: q1_onevone.csv에서 dgreg 승률 0.706 (N=51, Wilson CI 포함)
+2) 배치 효과(전방 vs 후방 차이 최대 타입): eyanoo
+근거: q2_frontback.csv에서 delta 최저(전방-후방) 절대값 최대이며 로짓 효과도 가장 음수
+3) 진형 우세: x 방향으로 긴 진형 우세
+근거: q3_formation.json에서 is_horizontal_better=true, winrate_horizontal 0.567 > 0.494
+4) 상성 관계(옳지 않은 것 선택)
+옳지 않은 설명: dgreg > cbene, bras > cbene, eyanoo > dgreg, bras > dgreg, eyanoo > bras
+근거: q4_relations.csv에서 해당 항목 corr_with_win이 음수
+5) 진술의 옳지 않은 것
+옳지 않음:
+팀 중심이 보드 중심(10.5,10.5)에 가까울수록 승률이 높다 → False
+q5_validation.json S1.result=false, corr -0.0213
+2대2에서 aleo+dgreg vs bras+eyanoo 26전25승 → True (옳지 않음 선택에서 제외)
+4대4에서 aleo+bras+dgreg+eyanoo 승률 60% 이상 → False
+옳음(참고): dgreg 전방>후방 True, intra 가까울수록 유리 True
+필요시, 제출용 예측도 바로 생성 가능합니다:
